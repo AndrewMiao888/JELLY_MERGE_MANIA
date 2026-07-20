@@ -7,7 +7,7 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght=500;700&display=swap" rel="stylesheet">
   <!-- FontAwesome for Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
@@ -77,7 +77,7 @@
 
       <!-- Developer Badge -->
       <div class="mt-8 text-xs text-slate-500">
-        Super Squishy Physics Engine v2.5 🍬
+        Super Squishy Physics Engine v2.7 🍬
       </div>
     </div>
   </div>
@@ -95,11 +95,34 @@
         <li class="flex items-start"><span class="text-pink-500 mr-2">🌀</span> When two matching jellies touch, they merge into a bigger, happier jelly!</li>
         <li class="flex items-start"><span class="text-pink-500 mr-2">🔥</span> Merges charge the Fever Meter. Go wild in Golden Fever Mode!</li>
         <li class="flex items-start"><span class="text-pink-500 mr-2">⚡</span> Use powerups like the Smash Hammer or Shuffle to escape tight spots.</li>
+        <li class="flex items-start"><span class="text-pink-500 mr-2">🛡️</span> <span class="text-yellow-400 font-bold">New:</span> Smasher Hammer won't pop any crowned/mega Jellies!</li>
+        <li class="flex items-start"><span class="text-pink-500 mr-2">💾</span> <span class="text-cyan-400 font-bold">Auto-Save:</span> Your active sandbox, scores, and coins are saved automatically.</li>
         <li class="flex items-start"><span class="text-pink-500 mr-2">🚫</span> Don't let jellies overflow past the red line for too long!</li>
       </ul>
       <button id="btn-close-how-ok" class="mt-6 w-full py-2 bg-pink-600 hover:bg-pink-500 rounded-xl title-font text-white transition">
         Got it! Let's Go
       </button>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Reset Modal (Safe for under 18 kids, replaces window.confirm) -->
+  <div id="modal-confirm-reset" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border-4 border-red-500 max-w-sm w-full p-6 rounded-3xl relative text-center shadow-2xl">
+      <div class="text-red-500 text-5xl mb-4 animate-bounce">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 class="title-font text-2xl text-white mb-2">Are you super sure? 🤔</h3>
+      <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+        This will delete your <span class="text-yellow-400 font-bold">High Score</span>, all collected <span class="text-pink-400 font-bold">Candy Coins</span>, unlocked theme flavors, and clear your current active jelly sandbox! You will start back at the very beginning!
+      </p>
+      <div class="flex gap-4">
+        <button id="btn-reset-yes" class="flex-1 py-3 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl transition hover:scale-105 active:scale-95">
+          Yes, Reset! 🗑️
+        </button>
+        <button id="btn-reset-no" class="flex-1 py-3 bg-slate-850 hover:bg-slate-700 text-slate-300 font-bold rounded-xl transition hover:scale-105 active:scale-95">
+          No, Keep! 💖
+        </button>
+      </div>
     </div>
   </div>
 
@@ -198,7 +221,7 @@
             </div>
             <div class="text-left hidden lg:block">
               <div class="text-xs font-bold text-white">Gravity Hammer</div>
-              <div class="text-[10px] text-slate-400">Smashes bottom jellies</div>
+              <div class="text-[10px] text-slate-400">Poofs normal jellies below</div>
             </div>
             <span class="absolute -top-1.5 -right-1.5 bg-red-600 text-[10px] text-white font-extrabold px-2 py-0.5 rounded-full" id="pwr-hammer-count">1</span>
           </button>
@@ -306,7 +329,10 @@
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
       <p>Bouncing, popping, merging madness! Perfect arcade physics.</p>
       <div class="flex gap-4">
-        <a href="#" id="btn-reset-game" class="hover:text-red-400 transition font-bold"><i class="fa-solid fa-trash-can mr-1"></i>Reset Progress</a>
+        <!-- New visual Prominent Progress Reset trigger -->
+        <button id="btn-trigger-reset" class="text-red-400 hover:text-red-300 font-bold transition flex items-center gap-1">
+          <i class="fa-solid fa-trash-can"></i> Reset All Progress
+        </button>
       </div>
     </div>
   </footer>
@@ -553,27 +579,57 @@
       }
     });
 
-    // --- SAVE / LOAD DATA ---
+    // --- SAVE / LOAD DATA (UPGRADED to store state & layout permanently) ---
     function saveProgress() {
-      localStorage.setItem('jelly_merge_mania_state', JSON.stringify({
+      // Package active jellies to clean JSON array
+      const jelliesData = jellies.map(j => ({
+        x: j.x,
+        y: j.y,
+        vx: j.vx,
+        vy: j.vy,
+        tier: j.tier
+      }));
+
+      localStorage.setItem('jelly_merge_mania_state_v3', JSON.stringify({
         bestScore: state.bestScore,
+        score: state.score,
         coins: state.coins,
         inventory: state.inventory,
         unlockedThemes: state.unlockedThemes,
-        currentTheme: state.currentTheme
+        currentTheme: state.currentTheme,
+        feverMeter: state.feverMeter,
+        nextJellyIndex: state.nextJellyIndex,
+        jelliesData: jelliesData,
+        gameOver: state.gameOver
       }));
     }
 
     function loadProgress() {
-      const saved = localStorage.getItem('jelly_merge_mania_state');
+      // Support seamless upgrade fallback from legacy keys
+      const saved = localStorage.getItem('jelly_merge_mania_state_v3') || localStorage.getItem('jelly_merge_mania_state_v2') || localStorage.getItem('jelly_merge_mania_state');
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
           state.bestScore = parsed.bestScore || 0;
+          state.score = parsed.score || 0;
           state.coins = parsed.coins !== undefined ? parsed.coins : 50;
           state.inventory = parsed.inventory || { hammer: 1, shuffle: 2, swap: 1 };
           state.unlockedThemes = parsed.unlockedThemes || ['original'];
           state.currentTheme = parsed.currentTheme || 'original';
+          state.feverMeter = parsed.feverMeter || 0;
+          state.nextJellyIndex = parsed.nextJellyIndex !== undefined ? parsed.nextJellyIndex : 0;
+          state.gameOver = parsed.gameOver || false;
+
+          // Reconstruct each physical Jelly object in sandbox!
+          if (parsed.jelliesData && Array.isArray(parsed.jelliesData) && !state.gameOver) {
+            jellies = parsed.jelliesData.map(data => {
+              const restoredJelly = new Jelly(data.x, data.y, data.tier, data.vy);
+              restoredJelly.vx = data.vx;
+              return restoredJelly;
+            });
+          } else {
+            jellies = [];
+          }
         } catch (e) {
           console.error("Error loading progress, resetting.", e);
         }
@@ -583,6 +639,7 @@
       renderShop();
     }
 
+    // --- HUD AND RENDER UPDATING ---
     function updateHUD() {
       document.getElementById('hud-score').textContent = state.score;
       document.getElementById('hud-best').textContent = state.bestScore;
@@ -787,7 +844,7 @@
         c.arc(0, 4 * faceScale, 8 * faceScale, 0, Math.PI);
         c.stroke();
 
-        // If high tier, draw a cute crown or accessory
+        // If high tier (Tier >= 8: Pineapple, Coconut, Galaxy), draw a cute crown or accessory
         if (this.tier >= 8) {
           c.fillStyle = '#eab308';
           c.strokeStyle = '#ffffff';
@@ -1003,7 +1060,6 @@
       floaterTexts.push(new FloatingText(mx, my - 15, msg, floaterColor, 16 + j1.tier));
 
       updateHUD();
-      saveProgress();
 
       // Spawn next evolved tier if valid
       if (nextTier < JELLY_TYPES.length) {
@@ -1012,6 +1068,7 @@
           // Evolved jelly leaps up slightly for squishy satisfaction
           spawnedJelly.vy = -3; 
           jellies.push(spawnedJelly);
+          saveProgress(); // Save Sandbox Layout
         }, 30);
       } else {
         // Ultimate evolution achieved! Huge splash
@@ -1019,6 +1076,7 @@
         for (let i = 0; i < 40; i++) {
           particles.push(new Particle(mx, my, '#3b82f6'));
         }
+        saveProgress(); // Save Sandbox Layout
       }
     }
 
@@ -1057,11 +1115,13 @@
         jellies.push(bonusJelly);
         floaterTexts.push(new FloatingText(dropX, 50, "🍬 BONUS!", "#facc15", 14));
         sfx.playDrop();
+        saveProgress(); // Auto-save on gold candy spawn
       }
 
       if (state.feverTimer <= 0) {
         state.feverActive = false;
         state.feverMeter = 0;
+        saveProgress();
       }
     }
 
@@ -1089,6 +1149,9 @@
       
       // Pull next jelly
       generateNextJelly();
+
+      // Auto-save physical layout immediately
+      saveProgress();
 
       setTimeout(() => {
         dropCooldown = false;
@@ -1197,16 +1260,28 @@
       // visual hammer stomp line
       screenShakeTimer = 20;
       
-      // Destroy jellies close to X position
+      // Destroy jellies close to X position (EXCEPT crowned ones: tier >= 8)
       jellies.forEach((j, index) => {
         const dist = Math.abs(j.x - x);
         if (dist < j.radius + 60) {
-          j.markedForDeath = true;
-          // Spawn big splat of points
-          for (let p = 0; p < 8; p++) {
-            particles.push(new Particle(j.x, j.y, '#ef4444'));
+          if (j.tier < 8) {
+            // Normal smaller jellies get popped/smashed!
+            j.markedForDeath = true;
+            // Spawn big splat of points
+            for (let p = 0; p < 8; p++) {
+              particles.push(new Particle(j.x, j.y, '#ef4444'));
+            }
+            floaterTexts.push(new FloatingText(j.x, j.y, "SMASHED!", "#f87171", 16));
+          } else {
+            // Crowned/Legendary jellies are totally protected!
+            // Give them a funny happy bounce up instead
+            j.vx = (j.x - x) * 0.15;
+            j.vy = -5; // Happy leap upward
+            j.squishX = 1.2;
+            j.squishY = 0.8;
+            j.squishTimer = 10;
+            floaterTexts.push(new FloatingText(j.x, j.y - j.radius - 10, "👑 PROTECTED!", "#facc15", 14));
           }
-          floaterTexts.push(new FloatingText(j.x, j.y, "SMASHED!", "#f87171", 16));
         }
       });
 
@@ -1477,6 +1552,7 @@
     // --- GAME RESTARTS / STARTERS ---
     const startScreen = document.getElementById('start-screen');
     const modalHow = document.getElementById('modal-how');
+    const modalConfirmReset = document.getElementById('modal-confirm-reset');
 
     document.getElementById('btn-play').addEventListener('click', () => {
       sfx.init();
@@ -1517,34 +1593,60 @@
       setTimeout(() => goScreen.classList.add('hidden'), 500);
 
       updateHUD();
+      saveProgress();
     }
 
-    // Reset whole game progress
-    document.getElementById('btn-reset-game').addEventListener('click', (e) => {
+    // Trigger Custom confirmation modal
+    document.getElementById('btn-trigger-reset').addEventListener('click', (e) => {
       e.preventDefault();
-      if (confirm("Are you sure you want to reset all your progress, coins, and themes?")) {
-        localStorage.removeItem('jelly_merge_mania_state');
-        state = {
-          score: 0,
-          bestScore: 0,
-          coins: 50,
-          inventory: { hammer: 1, shuffle: 2, swap: 1 },
-          unlockedThemes: ['original'],
-          currentTheme: 'original',
-          feverMeter: 0,
-          feverActive: false,
-          feverTimer: 0,
-          nextJellyIndex: 0,
-          activePowerup: null,
-          gameOver: false,
-          isHolding: false,
-          aimX: 0,
-        };
-        resetActiveSession();
-        applyThemeStyles();
-        renderShop();
-        saveProgress();
-      }
+      modalConfirmReset.classList.remove('hidden');
+    });
+
+    // "Yes, Reset!" completely wipes the game and local storage
+    document.getElementById('btn-reset-yes').addEventListener('click', () => {
+      // Clear game local storages
+      localStorage.removeItem('jelly_merge_mania_state_v3');
+      localStorage.removeItem('jelly_merge_mania_state_v2');
+      localStorage.removeItem('jelly_merge_mania_state');
+      
+      // Default Starting values
+      state = {
+        score: 0,
+        bestScore: 0,
+        coins: 50,
+        inventory: { hammer: 1, shuffle: 2, swap: 1 },
+        unlockedThemes: ['original'],
+        currentTheme: 'original',
+        feverMeter: 0,
+        feverActive: false,
+        feverTimer: 0,
+        nextJellyIndex: 0,
+        activePowerup: null,
+        gameOver: false,
+        isHolding: false,
+        aimX: 0,
+      };
+
+      // Reset Active UI Session and layout
+      resetActiveSession();
+      applyThemeStyles();
+      renderShop();
+      saveProgress();
+
+      // Close confirm Modal
+      modalConfirmReset.classList.add('hidden');
+
+      // Return player to the start screen
+      startScreen.classList.remove('hidden');
+      startScreen.classList.remove('opacity-0', 'scale-95');
+
+      sfx.playSplat();
+    });
+
+    // "No, Keep!" closes the modal without wiping anything
+    document.getElementById('btn-reset-no').addEventListener('click', () => {
+      modalConfirmReset.classList.add('hidden');
+      sfx.playBounce();
     });
 
   </script>
