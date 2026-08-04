@@ -24,6 +24,7 @@
     /* Custom scrollbar for shop/info panels */
     ::-webkit-scrollbar {
       width: 6px;
+      height: 6px;
     }
     ::-webkit-scrollbar-track {
       background: rgba(0, 0, 0, 0.05);
@@ -77,8 +78,25 @@
 
       <!-- Developer Badge -->
       <div class="mt-8 text-xs text-slate-500">
-        Super Squishy Physics Engine v2.7 🍬
+        Super Squishy Physics Engine v3.0 🍬
       </div>
+    </div>
+  </div>
+
+  <!-- Secret Code / Login Modal -->
+  <div id="modal-code" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border-2 border-yellow-500 max-w-sm w-full p-6 rounded-3xl relative text-center">
+      <button id="btn-close-code" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">
+        <i class="fa-solid fa-circle-xmark"></i>
+      </button>
+      <h3 class="title-font text-2xl text-yellow-400 mb-2">Secret Code Login 🔑</h3>
+      <p class="text-xs text-slate-400 mb-4">Enter secret code to unlock special developer rewards!</p>
+      
+      <input type="text" id="input-secret-code" placeholder="Enter code (e.g. 1141)" class="w-full py-3 px-4 bg-slate-950 border border-slate-700 rounded-xl text-center text-xl font-bold text-yellow-300 mb-4 focus:outline-none focus:border-yellow-400 uppercase tracking-widest" />
+
+      <button id="btn-submit-code" class="w-full py-3 bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-400 hover:to-amber-500 text-slate-950 title-font text-lg rounded-xl font-bold transition transform active:scale-95">
+        UNLOCK CHEATS ✨
+      </button>
     </div>
   </div>
 
@@ -93,11 +111,10 @@
         <li class="flex items-start"><span class="text-pink-500 mr-2">🎯</span> Tap, drag, or click to aim your jelly launcher at the top.</li>
         <li class="flex items-start"><span class="text-pink-500 mr-2">🎈</span> Release to drop the jelly into the squishy tank.</li>
         <li class="flex items-start"><span class="text-pink-500 mr-2">🌀</span> When two matching jellies touch, they merge into a bigger, happier jelly!</li>
-        <li class="flex items-start"><span class="text-pink-500 mr-2">🔥</span> Merges charge the Fever Meter. Go wild in Golden Fever Mode!</li>
-        <li class="flex items-start"><span class="text-pink-500 mr-2">⚡</span> Use powerups like the Smash Hammer or Shuffle to escape tight spots.</li>
-        <li class="flex items-start"><span class="text-pink-500 mr-2">🛡️</span> <span class="text-yellow-400 font-bold">New:</span> Smasher Hammer won't pop any crowned/mega Jellies!</li>
-        <li class="flex items-start"><span class="text-pink-500 mr-2">💾</span> <span class="text-cyan-400 font-bold">Auto-Save:</span> Your active sandbox, scores, and coins are saved automatically.</li>
-        <li class="flex items-start"><span class="text-pink-500 mr-2">🚫</span> Don't let jellies overflow past the red line for too long!</li>
+        <li class="flex items-start"><span class="text-pink-500 mr-2">🏰</span> <span class="text-cyan-400 font-bold">Safe Tanks:</span> Creating Tier 10 Galaxy Jelly grants extra tanks! Drag jellies across tanks to keep them safe.</li>
+        <li class="flex items-start"><span class="text-pink-500 mr-2">🛡️</span> Smasher Hammer won't pop any crowned/mega Jellies!</li>
+        <li class="flex items-start"><span class="text-pink-500 mr-2">💾</span> All active tanks and scores auto-save automatically.</li>
+        <li class="flex items-start"><span class="text-pink-500 mr-2">🔑</span> Enter secret code <span class="text-yellow-400 font-bold">1141</span> to unlock 1M canes & 8 tanks!</li>
       </ul>
       <button id="btn-close-how-ok" class="mt-6 w-full py-2 bg-pink-600 hover:bg-pink-500 rounded-xl title-font text-white transition">
         Got it! Let's Go
@@ -105,7 +122,7 @@
     </div>
   </div>
 
-  <!-- Custom Confirmation Reset Modal (Safe for under 18 kids, replaces window.confirm) -->
+  <!-- Custom Confirmation Reset Modal -->
   <div id="modal-confirm-reset" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 hidden">
     <div class="bg-slate-900 border-4 border-red-500 max-w-sm w-full p-6 rounded-3xl relative text-center shadow-2xl">
       <div class="text-red-500 text-5xl mb-4 animate-bounce">
@@ -113,7 +130,7 @@
       </div>
       <h3 class="title-font text-2xl text-white mb-2">Are you super sure? 🤔</h3>
       <p class="text-slate-400 text-sm mb-6 leading-relaxed">
-        This will delete your <span class="text-yellow-400 font-bold">High Score</span>, all collected <span class="text-pink-400 font-bold">Candy Coins</span>, unlocked theme flavors, and clear your current active jelly sandbox! You will start back at the very beginning!
+        This will delete your <span class="text-yellow-400 font-bold">High Score</span>, all collected <span class="text-pink-400 font-bold">Candy Canes</span>, unlocked themes, and clear ALL your tanks!
       </p>
       <div class="flex gap-4">
         <button id="btn-reset-yes" class="flex-1 py-3 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl transition hover:scale-105 active:scale-95">
@@ -130,7 +147,7 @@
   <div id="gameover-screen" class="fixed inset-0 z-40 bg-black/90 flex flex-col items-center justify-center p-4 hidden opacity-0 transition-opacity duration-500">
     <div class="text-center max-w-sm w-full bg-slate-900 border-4 border-red-500 rounded-3xl p-8 shadow-2xl">
       <h2 class="title-font text-4xl text-red-500 mb-2 animate-pulse">Splat! 💥</h2>
-      <p class="text-slate-400 text-sm mb-6">Your jellies overflowed the tank!</p>
+      <p class="text-slate-400 text-sm mb-6">Your jellies overflowed active tank #<span id="go-tank-num">1</span>!</p>
       
       <div class="bg-slate-950/80 p-4 rounded-2xl mb-6 space-y-2 border border-slate-800">
         <div class="text-xs text-slate-400 uppercase tracking-widest">Score Achieved</div>
@@ -146,7 +163,7 @@
       </div>
 
       <button id="btn-restart" class="w-full py-4 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white title-font text-xl rounded-2xl shadow-lg transform active:scale-95 transition-all">
-        <i class="fa-solid fa-rotate-left mr-2"></i> Play Again
+        <i class="fa-solid fa-rotate-left mr-2"></i> Clear Tank & Play Again
       </button>
     </div>
   </div>
@@ -184,10 +201,15 @@
         </div>
       </div>
 
-      <!-- Coins / Candies -->
-      <div class="flex items-center gap-2 bg-pink-950/40 border border-pink-500/30 px-3 py-1.5 rounded-full">
-        <i class="fa-solid fa-candy-cane text-pink-400 animate-spin-slow"></i>
-        <span id="hud-coins" class="title-font text-pink-300 text-lg">0</span>
+      <!-- Coins / Candies & Secret Code trigger -->
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 bg-pink-950/40 border border-pink-500/30 px-3 py-1.5 rounded-full">
+          <i class="fa-solid fa-candy-cane text-pink-400 animate-spin-slow"></i>
+          <span id="hud-coins" class="title-font text-pink-300 text-lg">0</span>
+        </div>
+        <button id="btn-open-code" class="p-2 bg-yellow-500/20 text-yellow-400 hover:bg-yellow-500/40 rounded-full border border-yellow-500/40 transition text-xs" title="Enter Secret Code">
+          <i class="fa-solid fa-key"></i>
+        </button>
       </div>
     </div>
   </header>
@@ -266,6 +288,11 @@
 
     <!-- Center Canvas Arena -->
     <section class="lg:col-span-6 flex flex-col items-center justify-center relative order-1 lg:order-2">
+      <!-- SAFE KEEPING TANKS SELECTOR BAR -->
+      <div class="w-full flex items-center justify-between gap-2 px-2 mb-2 overflow-x-auto py-1" id="tank-selector-bar">
+        <!-- Dynamically rendered tanks tabs -->
+      </div>
+
       <!-- Target drop projection line & next jelly container -->
       <div class="w-full flex items-center justify-between px-4 mb-2">
         <div class="flex items-center gap-2 bg-slate-950/80 py-1.5 px-3 rounded-full border border-slate-800">
@@ -303,8 +330,8 @@
       </div>
 
       <p class="text-slate-500 text-xs text-center mt-2 font-semibold">
-        <span class="lg:inline hidden"><i class="fa-solid fa-computer-mouse"></i> Move mouse to aim, Click to drop!</span>
-        <span class="lg:hidden"><i class="fa-solid fa-hand-pointer"></i> Drag across screen, Lift finger to drop!</span>
+        <span class="lg:inline hidden"><i class="fa-solid fa-computer-mouse"></i> Click to drop! Drag Jellies to Top Tank Bar to transfer!</span>
+        <span class="lg:hidden"><i class="fa-solid fa-hand-pointer"></i> Touch to drop! Drag Jellies to Tank Bar to swap tanks!</span>
       </p>
     </section>
 
@@ -327,9 +354,8 @@
   <!-- Sweet Footer -->
   <footer class="bg-slate-950/40 border-t border-slate-900 py-3 text-center text-xs text-slate-500">
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <p>Bouncing, popping, merging madness! Perfect arcade physics.</p>
+      <p>Bouncing, popping, merging madness! Safe-Keeping Tanks active!</p>
       <div class="flex gap-4">
-        <!-- New visual Prominent Progress Reset trigger -->
         <button id="btn-trigger-reset" class="text-red-400 hover:text-red-300 font-bold transition flex items-center gap-1">
           <i class="fa-solid fa-trash-can"></i> Reset All Progress
         </button>
@@ -339,7 +365,7 @@
 
   <!-- Audio Synthesis Engine and Game Code -->
   <script>
-    // --- AUDIO SYNTHESIS ENGINE (Using Web Audio API for native synthesized juicy sound FX) ---
+    // --- AUDIO SYNTHESIS ENGINE ---
     class SoundEngine {
       constructor() {
         this.ctx = null;
@@ -400,7 +426,6 @@
         const now = this.ctx.currentTime;
         const baseFreq = 220 + (tier * 45);
         
-        // Two oscillators for a happy chord / bubble pop sound
         const osc1 = this.ctx.createOscillator();
         const osc2 = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
@@ -430,7 +455,7 @@
         if (this.muted) return;
         this.init();
         const now = this.ctx.currentTime;
-        const melody = [261.63, 329.63, 392.00, 523.25]; // C E G C arpeggio
+        const melody = [261.63, 329.63, 392.00, 523.25];
         melody.forEach((freq, idx) => {
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
@@ -511,7 +536,6 @@
       swap: { name: "Jelly Swap", cost: 75 }
     };
 
-    // Custom Unlockable Themes (skins/flavors)
     const THEMES = [
       { id: 'original', name: 'Sweet Candy Store', cost: 0, bg: 'linear-gradient(180deg, #1e1b4b 0%, #03001e 100%)', border: 'border-pink-500' },
       { id: 'neon', name: 'Retro Neon Wave', cost: 150, bg: 'linear-gradient(180deg, #0f172a 0%, #020617 100%)', border: 'border-cyan-500' },
@@ -523,46 +547,46 @@
     let state = {
       score: 0,
       bestScore: 0,
-      coins: 50, // Starting currency
-      inventory: {
-        hammer: 1,
-        shuffle: 2,
-        swap: 1
-      },
+      coins: 50,
+      inventory: { hammer: 1, shuffle: 2, swap: 1 },
       unlockedThemes: ['original'],
       currentTheme: 'original',
       feverMeter: 0,
       feverActive: false,
       feverTimer: 0,
       nextJellyIndex: 0,
-      activePowerup: null, // "hammer", "shuffle", "swap", etc
+      activePowerup: null,
       gameOver: false,
       isHolding: false,
       aimX: 0,
+      // MULTI TANK SYSTEM
+      unlockedTanks: 1, // Number of safe-keeping tanks unlocked
+      currentTank: 0,  // Active tank index (0 to unlockedTanks - 1)
+      tanksData: {}    // Map tank index -> Array of Jellies
     };
 
-    // --- PHYSICS ENGINE ---
     const canvas = document.getElementById('game-canvas');
     const ctx = canvas.getContext('2d');
     const container = document.getElementById('canvas-container');
 
-    // Gravity, bounce coefficient, friction
     const GRAVITY = 0.45;
     const BOUNCE = 0.35;
     const FRICTION = 0.985;
-    const TIME_STEP = 1.0; 
 
     let jellies = [];
     let particles = [];
     let floaterTexts = [];
 
-    // Size multiplier based on actual client width
+    // Drag and drop across tanks
+    let draggedJellyIndex = -1;
+    let dragOffsetX = 0;
+    let dragOffsetY = 0;
+
     let scaleX = 1;
     let scaleY = 1;
-    const V_WIDTH = 400;  // Virtual game dimensions for reliable math
+    const V_WIDTH = 400;  
     const V_HEIGHT = 500; 
 
-    // Sound configuration UI setup
     const muteBtn = document.getElementById('btn-mute');
     const muteIcon = document.getElementById('mute-icon');
     const muteTxt = document.getElementById('mute-txt');
@@ -579,18 +603,14 @@
       }
     });
 
-    // --- SAVE / LOAD DATA (UPGRADED to store state & layout permanently) ---
+    // --- SAVE / LOAD DATA ---
     function saveProgress() {
-      // Package active jellies to clean JSON array
-      const jelliesData = jellies.map(j => ({
-        x: j.x,
-        y: j.y,
-        vx: j.vx,
-        vy: j.vy,
-        tier: j.tier
+      // Save current active jellies into tanksData dictionary first
+      state.tanksData[state.currentTank] = jellies.map(j => ({
+        x: j.x, y: j.y, vx: j.vx, vy: j.vy, tier: j.tier
       }));
 
-      localStorage.setItem('jelly_merge_mania_state_v3', JSON.stringify({
+      localStorage.setItem('jelly_merge_mania_state_v4', JSON.stringify({
         bestScore: state.bestScore,
         score: state.score,
         coins: state.coins,
@@ -599,14 +619,15 @@
         currentTheme: state.currentTheme,
         feverMeter: state.feverMeter,
         nextJellyIndex: state.nextJellyIndex,
-        jelliesData: jelliesData,
+        unlockedTanks: state.unlockedTanks,
+        currentTank: state.currentTank,
+        tanksData: state.tanksData,
         gameOver: state.gameOver
       }));
     }
 
     function loadProgress() {
-      // Support seamless upgrade fallback from legacy keys
-      const saved = localStorage.getItem('jelly_merge_mania_state_v3') || localStorage.getItem('jelly_merge_mania_state_v2') || localStorage.getItem('jelly_merge_mania_state');
+      const saved = localStorage.getItem('jelly_merge_mania_state_v4');
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
@@ -618,18 +639,12 @@
           state.currentTheme = parsed.currentTheme || 'original';
           state.feverMeter = parsed.feverMeter || 0;
           state.nextJellyIndex = parsed.nextJellyIndex !== undefined ? parsed.nextJellyIndex : 0;
+          state.unlockedTanks = parsed.unlockedTanks || 1;
+          state.currentTank = parsed.currentTank || 0;
+          state.tanksData = parsed.tanksData || {};
           state.gameOver = parsed.gameOver || false;
 
-          // Reconstruct each physical Jelly object in sandbox!
-          if (parsed.jelliesData && Array.isArray(parsed.jelliesData) && !state.gameOver) {
-            jellies = parsed.jelliesData.map(data => {
-              const restoredJelly = new Jelly(data.x, data.y, data.tier, data.vy);
-              restoredJelly.vx = data.vx;
-              return restoredJelly;
-            });
-          } else {
-            jellies = [];
-          }
+          loadTankJellies(state.currentTank);
         } catch (e) {
           console.error("Error loading progress, resetting.", e);
         }
@@ -637,9 +652,20 @@
       updateHUD();
       updatePowerupUI();
       renderShop();
+      renderTankSelector();
     }
 
-    // --- HUD AND RENDER UPDATING ---
+    function loadTankJellies(tankIdx) {
+      state.currentTank = tankIdx;
+      const data = state.tanksData[tankIdx] || [];
+      jellies = data.map(d => {
+        const j = new Jelly(d.x, d.y, d.tier, d.vy);
+        j.vx = d.vx;
+        return j;
+      });
+      renderTankSelector();
+    }
+
     function updateHUD() {
       document.getElementById('hud-score').textContent = state.score;
       document.getElementById('hud-best').textContent = state.bestScore;
@@ -652,7 +678,6 @@
       document.getElementById('pwr-swap-count').textContent = state.inventory.swap;
     }
 
-    // --- RE-SIZING PHYSICS SANDBOX ---
     function resizeCanvas() {
       const rect = container.getBoundingClientRect();
       canvas.width = rect.width * window.devicePixelRatio;
@@ -670,9 +695,41 @@
       generateNextJelly();
       renderEvoChart();
       applyThemeStyles();
-      // Animation cycle loop starting
       requestAnimationFrame(gameLoop);
     });
+
+    // --- TANK SELECTOR RENDERING ---
+    function renderTankSelector() {
+      const selector = document.getElementById('tank-selector-bar');
+      selector.innerHTML = '';
+
+      for (let i = 0; i < state.unlockedTanks; i++) {
+        const count = (state.tanksData[i] || []).length;
+        const isActive = i === state.currentTank;
+        
+        const btn = document.createElement('button');
+        btn.className = `flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition flex-shrink-0 border ${
+          isActive 
+            ? 'bg-gradient-to-r from-pink-500 to-purple-600 border-pink-300 text-white shadow-lg' 
+            : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+        }`;
+        
+        btn.innerHTML = `
+          <span>${i === 0 ? ' Main Tank' : '🛡️ Safe Tank #' + (i + 1)}</span>
+          <span class="bg-black/40 px-1.5 py-0.5 rounded-full text-[10px]">${count}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          if (state.currentTank !== i) {
+            saveProgress();
+            loadTankJellies(i);
+            sfx.playBounce();
+          }
+        });
+
+        selector.appendChild(btn);
+      }
+    }
 
     // --- JELLY CLASS ---
     class Jelly {
@@ -685,28 +742,23 @@
         this.config = JELLY_TYPES[tier];
         this.radius = this.config.size;
         
-        // Squish parameters for bouncy animation juice!
         this.squishX = 1;
         this.squishY = 1;
         this.squishTimer = 0;
 
-        // Visual blinking
         this.blinkTimer = Math.random() * 200 + 100;
         this.isBlinking = false;
-
-        // Merging state
         this.markedForDeath = false;
+        this.isBeingDragged = false;
       }
 
       update() {
-        // Apply Gravity
-        this.vy += GRAVITY;
+        if (this.isBeingDragged) return;
 
-        // Apply velocities
+        this.vy += GRAVITY;
         this.x += this.vx;
         this.y += this.vy;
 
-        // Handle wall boundaries (Left / Right)
         if (this.x - this.radius < 0) {
           this.x = this.radius;
           this.vx = -this.vx * BOUNCE;
@@ -723,7 +775,6 @@
           sfx.playBounce();
         }
 
-        // Bottom boundary
         if (this.y + this.radius > V_HEIGHT) {
           this.y = V_HEIGHT - this.radius;
           this.vy = -this.vy * BOUNCE;
@@ -739,10 +790,8 @@
           }
         }
 
-        // Squish recovery
         if (this.squishTimer > 0) {
           this.squishTimer--;
-          // Smooth return to normal shape (1,1)
           this.squishX += (1 - this.squishX) * 0.15;
           this.squishY += (1 - this.squishY) * 0.15;
         } else {
@@ -750,7 +799,6 @@
           this.squishY = 1;
         }
 
-        // Blink animation
         this.blinkTimer--;
         if (this.blinkTimer <= 0) {
           this.isBlinking = !this.isBlinking;
@@ -765,7 +813,6 @@
 
         const dRadius = this.radius * scaleX;
 
-        // Backglow
         const gradientGlow = c.createRadialGradient(0, 0, dRadius * 0.4, 0, 0, dRadius * 1.3);
         gradientGlow.addColorStop(0, this.config.color);
         gradientGlow.addColorStop(1, 'rgba(0,0,0,0)');
@@ -774,7 +821,6 @@
         c.arc(0, 0, dRadius * 1.3, 0, Math.PI * 2);
         c.fill();
 
-        // Main Jelly Body Gradient
         const gradient = c.createRadialGradient(-dRadius * 0.2, -dRadius * 0.2, dRadius * 0.1, 0, 0, dRadius);
         gradient.addColorStop(0, '#ffffff');
         gradient.addColorStop(0.3, this.config.color);
@@ -785,39 +831,29 @@
         c.arc(0, 0, dRadius, 0, Math.PI * 2);
         c.fill();
 
-        // Shiny high gloss light overlay
         c.fillStyle = 'rgba(255, 255, 255, 0.4)';
         c.beginPath();
         c.ellipse(-dRadius * 0.3, -dRadius * 0.4, dRadius * 0.35, dRadius * 0.18, -Math.PI / 6, 0, Math.PI * 2);
         c.fill();
 
-        // Eyes and Smile (Custom drawn face inside the canvas for incredible arcade vibe!)
         const faceScale = dRadius / 35;
-        
-        // Eyes
         c.fillStyle = '#0a0a0a';
         const eyeOffsetX = 10 * faceScale;
         const eyeOffsetY = -5 * faceScale;
         const eyeSize = 4.5 * faceScale;
 
         if (!this.isBlinking) {
-          // Left Eye
           c.beginPath();
           c.arc(-eyeOffsetX, eyeOffsetY, eyeSize, 0, Math.PI * 2);
-          c.fill();
-          // Right Eye
-          c.beginPath();
           c.arc(eyeOffsetX, eyeOffsetY, eyeSize, 0, Math.PI * 2);
           c.fill();
 
-          // Sparkle highlights inside eyes
           c.fillStyle = '#ffffff';
           c.beginPath();
           c.arc(-eyeOffsetX - 1.5, eyeOffsetY - 1.5, 1.5 * faceScale, 0, Math.PI * 2);
           c.arc(eyeOffsetX - 1.5, eyeOffsetY - 1.5, 1.5 * faceScale, 0, Math.PI * 2);
           c.fill();
         } else {
-          // Blinking Slits
           c.strokeStyle = '#0a0a0a';
           c.lineWidth = 3 * faceScale;
           c.lineCap = 'round';
@@ -829,14 +865,12 @@
           c.stroke();
         }
 
-        // Rosy Cheeks
         c.fillStyle = 'rgba(255, 100, 100, 0.5)';
         c.beginPath();
         c.arc(-eyeOffsetX - 3 * faceScale, eyeOffsetY + 5 * faceScale, 5 * faceScale, 0, Math.PI * 2);
         c.arc(eyeOffsetX + 3 * faceScale, eyeOffsetY + 5 * faceScale, 5 * faceScale, 0, Math.PI * 2);
         c.fill();
 
-        // Mouth (Smile)
         c.strokeStyle = '#0a0a0a';
         c.lineWidth = 3.5 * faceScale;
         c.lineCap = 'round';
@@ -844,7 +878,6 @@
         c.arc(0, 4 * faceScale, 8 * faceScale, 0, Math.PI);
         c.stroke();
 
-        // If high tier (Tier >= 8: Pineapple, Coconut, Galaxy), draw a cute crown or accessory
         if (this.tier >= 8) {
           c.fillStyle = '#eab308';
           c.strokeStyle = '#ffffff';
@@ -862,11 +895,9 @@
           c.stroke();
         }
 
-        // Big Fruit Emoji indicator on top / inside center for extra color readability
         c.font = `${this.radius * 0.9 * scaleX}px Arial`;
         c.textAlign = 'center';
         c.textBaseline = 'middle';
-        // Draw the translucent overlay icon inside
         c.fillStyle = 'rgba(255,255,255,0.15)';
         c.fillText(this.config.emoji, 0, 0);
 
@@ -874,7 +905,6 @@
       }
     }
 
-    // --- PARTICLE CLASS (for juicy splats!) ---
     class Particle {
       constructor(x, y, color) {
         this.x = x;
@@ -890,7 +920,7 @@
       update() {
         this.x += this.vx;
         this.y += this.vy;
-        this.vy += 0.15; // light gravity
+        this.vy += 0.15;
         this.alpha -= this.decay;
       }
 
@@ -905,7 +935,6 @@
       }
     }
 
-    // --- FLOATING TEXT CLASS ---
     class FloatingText {
       constructor(x, y, text, color = '#facc15', size = 20) {
         this.x = x;
@@ -937,16 +966,13 @@
       }
     }
 
-    // --- GENERATE PREVIEW JELLY ---
     function generateNextJelly() {
-      // Limit early stages to tier 0 to 4
       state.nextJellyIndex = Math.floor(Math.random() * 4);
       const prev = document.getElementById('next-jelly-preview');
       prev.textContent = JELLY_TYPES[state.nextJellyIndex].emoji;
       prev.style.backgroundColor = JELLY_TYPES[state.nextJellyIndex].color;
     }
 
-    // --- PHYSICS COLLISIONS RESOLUTION ---
     function handleCollisions() {
       const len = jellies.length;
       for (let i = 0; i < len; i++) {
@@ -954,7 +980,7 @@
           const j1 = jellies[i];
           const j2 = jellies[j];
 
-          if (j1.markedForDeath || j2.markedForDeath) continue;
+          if (j1.markedForDeath || j2.markedForDeath || j1.isBeingDragged || j2.isBeingDragged) continue;
 
           const dx = j2.x - j1.x;
           const dy = j2.y - j1.y;
@@ -962,35 +988,29 @@
           const minDist = j1.radius + j2.radius;
 
           if (dist < minDist) {
-            // Check if they are of the same tier and should merge!
             if (j1.tier === j2.tier) {
               triggerMerge(j1, j2);
               continue;
             }
 
-            // Normal elastic collision math
             const normalX = dx / dist;
             const normalY = dy / dist;
 
-            // Penetration depth correction (prevents clipping)
             const overlap = minDist - dist;
             j1.x -= normalX * overlap * 0.5;
             j1.y -= normalY * overlap * 0.5;
             j2.x += normalX * overlap * 0.5;
             j2.y += normalY * overlap * 0.5;
 
-            // Relative velocities
             const kx = j1.vx - j2.vx;
             const ky = j1.vy - j2.vy;
             const p = 2 * (normalX * kx + normalY * ky) / (j1.radius + j2.radius);
 
-            // Re-apply velocity change
             j1.vx -= p * j2.radius * normalX;
             j1.vy -= p * j2.radius * normalY;
             j2.vx += p * j1.radius * normalX;
             j2.vy += p * j1.radius * normalY;
 
-            // Give squish feel to both colliding jellies
             const squishPower = Math.min(0.3, Math.max(0.05, Math.abs(p) * 0.05));
             j1.squishX = 1 + squishPower;
             j1.squishY = 1 - squishPower;
@@ -1004,39 +1024,32 @@
       }
     }
 
-    // --- ACTION OF MERGING ---
     let screenShakeTimer = 0;
     function triggerMerge(j1, j2) {
       j1.markedForDeath = true;
       j2.markedForDeath = true;
 
-      // Calculate merge centerpoint
       const mx = (j1.x + j2.x) / 2;
       const my = (j1.y + j2.y) / 2;
       const nextTier = j1.tier + 1;
 
-      // Spawn juice particles
       for (let i = 0; i < 15; i++) {
         particles.push(new Particle(mx, my, j1.config.color));
       }
 
-      // Merge Sound Effect
       sfx.playMerge(j1.tier);
 
-      // Points award
       let pointsAwarded = j1.config.points;
-      if (state.feverActive) pointsAwarded *= 2; // Double points during Fever!
+      if (state.feverActive) pointsAwarded *= 2;
 
       state.score += pointsAwarded;
       if (state.score > state.bestScore) {
         state.bestScore = state.score;
       }
 
-      // Candy coins gain
       const coinsEarned = 1 + Math.floor(j1.tier / 2);
       state.coins += coinsEarned;
 
-      // Build Fever Meter
       if (!state.feverActive) {
         state.feverMeter += (j1.tier + 1) * 3;
         if (state.feverMeter >= 100) {
@@ -1044,10 +1057,8 @@
         }
       }
 
-      // Screen shake trigger based on tier size
       screenShakeTimer = Math.max(screenShakeTimer, 3 + j1.tier * 2);
 
-      // Floating Combos texts
       let floaterColor = '#facc15';
       let msg = `+${pointsAwarded}`;
       if (j1.tier >= 4) {
@@ -1059,35 +1070,38 @@
       }
       floaterTexts.push(new FloatingText(mx, my - 15, msg, floaterColor, 16 + j1.tier));
 
+      // UNLOCK SAFE KEEPING TANK IF CREATED TIER 10 (GALAXY JELLY)
+      if (nextTier === 10) {
+        state.unlockedTanks++;
+        floaterTexts.push(new FloatingText(mx, my - 40, "🏰 SAFE TANK UNLOCKED!", "#38bdf8", 22));
+        renderTankSelector();
+        renderShop();
+      }
+
       updateHUD();
 
-      // Spawn next evolved tier if valid
       if (nextTier < JELLY_TYPES.length) {
         setTimeout(() => {
           const spawnedJelly = new Jelly(mx, my - 5, nextTier, -1);
-          // Evolved jelly leaps up slightly for squishy satisfaction
           spawnedJelly.vy = -3; 
           jellies.push(spawnedJelly);
-          saveProgress(); // Save Sandbox Layout
+          saveProgress();
         }, 30);
       } else {
-        // Ultimate evolution achieved! Huge splash
         floaterTexts.push(new FloatingText(mx, my, "👑 GODLY MERGE!! 👑", "#3b82f6", 32));
         for (let i = 0; i < 40; i++) {
           particles.push(new Particle(mx, my, '#3b82f6'));
         }
-        saveProgress(); // Save Sandbox Layout
+        saveProgress();
       }
     }
 
-    // --- GOLDEN FEVER MODE ---
     function activateFeverMode() {
       state.feverActive = true;
       state.feverMeter = 100;
-      state.feverTimer = 450; // frames roughly 7.5 seconds
+      state.feverTimer = 450;
       sfx.playFever();
 
-      // Show Overlay Flash Info
       const overlay = document.getElementById('fever-overlay');
       overlay.classList.remove('hidden');
       overlay.classList.add('scale-100');
@@ -1107,15 +1121,14 @@
       state.feverTimer--;
       state.feverMeter = (state.feverTimer / 450) * 100;
 
-      // Drop golden candy star particles from top of sandbox!
       if (state.feverTimer % 18 === 0) {
         const dropX = Math.random() * (V_WIDTH - 40) + 20;
-        const rewardTier = Math.floor(Math.random() * 2); // Tier 0 or 1
+        const rewardTier = Math.floor(Math.random() * 2);
         const bonusJelly = new Jelly(dropX, 40, rewardTier, 1);
         jellies.push(bonusJelly);
         floaterTexts.push(new FloatingText(dropX, 50, "🍬 BONUS!", "#facc15", 14));
         sfx.playDrop();
-        saveProgress(); // Auto-save on gold candy spawn
+        saveProgress();
       }
 
       if (state.feverTimer <= 0) {
@@ -1125,7 +1138,6 @@
       }
     }
 
-    // --- DROPPING THE JELLY ---
     let dropCooldown = false;
     function dropActiveJelly(x) {
       if (dropCooldown || state.gameOver) return;
@@ -1137,44 +1149,35 @@
         return;
       }
 
-      // Play sound
       sfx.playDrop();
 
-      // Instantiate
       const fresh = new Jelly(targetX, 40, state.nextJellyIndex);
       jellies.push(fresh);
 
-      // Trigger cooldown delay
       dropCooldown = true;
-      
-      // Pull next jelly
       generateNextJelly();
-
-      // Auto-save physical layout immediately
       saveProgress();
 
       setTimeout(() => {
         dropCooldown = false;
-      }, 450); // cooldown prevents rapid spamming
+      }, 450);
     }
 
-    // --- GAME LOSS / OVERFLOW LOGIC ---
     let overflowTimer = 0;
-    const OVERFLOW_LIMIT_Y = 90; // Y coordinate matching top container warning line
+    const OVERFLOW_LIMIT_Y = 90;
     
     function checkGameOver() {
       let isOverflowing = false;
       
-      // Only check jellies that have settled (not just dropped)
       jellies.forEach(j => {
-        if (j.y - j.radius < OVERFLOW_LIMIT_Y && j.vy < 0.2 && Math.abs(j.vx) < 0.2) {
+        if (!j.isBeingDragged && j.y - j.radius < OVERFLOW_LIMIT_Y && j.vy < 0.2 && Math.abs(j.vx) < 0.2) {
           isOverflowing = true;
         }
       });
 
       if (isOverflowing) {
         overflowTimer++;
-        if (overflowTimer > 180) { // roughly 3 seconds of buffer before Game Over!
+        if (overflowTimer > 180) {
           triggerGameOver();
         }
       } else {
@@ -1187,10 +1190,10 @@
       sfx.playSplat();
       
       const goScreen = document.getElementById('gameover-screen');
+      document.getElementById('go-tank-num').textContent = state.currentTank + 1;
       document.getElementById('go-score').textContent = state.score;
       document.getElementById('go-best').textContent = state.bestScore;
       
-      // Gift a final conversion of coins
       const bonusCoins = Math.floor(state.score / 15);
       state.coins += bonusCoins;
       document.getElementById('go-coins').textContent = bonusCoins;
@@ -1203,80 +1206,141 @@
       }, 50);
     }
 
-    // --- DETECT INPUTS ---
-    // Handle both Desktop Mouse and Mobile Touches!
-    function handleAim(clientX) {
+    function getCanvasPos(e) {
       const rect = canvas.getBoundingClientRect();
-      const relativeX = (clientX - rect.left) / scaleX;
-      state.aimX = Math.max(20, Math.min(V_WIDTH - 20, relativeX));
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) / scaleX,
+        y: (clientY - rect.top) / scaleY
+      };
     }
 
-    // Mouse events
-    canvas.addEventListener('mousemove', (e) => {
-      handleAim(e.clientX);
+    // INTERACTION & DRAG-AND-DROP ACROSS TANKS
+    canvas.addEventListener('mousedown', (e) => {
+      const pos = getCanvasPos(e);
+      // Check if clicking existing jelly to drag
+      for (let i = jellies.length - 1; i >= 0; i--) {
+        const j = jellies[i];
+        const dist = Math.hypot(pos.x - j.x, pos.y - j.y);
+        if (dist <= j.radius) {
+          draggedJellyIndex = i;
+          j.isBeingDragged = true;
+          dragOffsetX = pos.x - j.x;
+          dragOffsetY = pos.y - j.y;
+          return;
+        }
+      }
+      state.isHolding = true;
+      state.aimX = Math.max(20, Math.min(V_WIDTH - 20, pos.x));
     });
 
-    canvas.addEventListener('mousedown', (e) => {
-      state.isHolding = true;
-      handleAim(e.clientX);
+    canvas.addEventListener('mousemove', (e) => {
+      const pos = getCanvasPos(e);
+      if (draggedJellyIndex >= 0) {
+        const j = jellies[draggedJellyIndex];
+        j.x = pos.x - dragOffsetX;
+        j.y = pos.y - dragOffsetY;
+        j.vx = 0;
+        j.vy = 0;
+      } else {
+        state.aimX = Math.max(20, Math.min(V_WIDTH - 20, pos.x));
+      }
     });
 
     canvas.addEventListener('mouseup', (e) => {
-      if (state.isHolding) {
+      const pos = getCanvasPos(e);
+      if (draggedJellyIndex >= 0) {
+        const j = jellies[draggedJellyIndex];
+        j.isBeingDragged = false;
+        
+        // If dragged near top edge (y < 20), move jelly to next available safe tank!
+        if (pos.y < 30 && state.unlockedTanks > 1) {
+          const targetTank = (state.currentTank + 1) % state.unlockedTanks;
+          // Move jelly
+          jellies.splice(draggedJellyIndex, 1);
+          if (!state.tanksData[targetTank]) state.tanksData[targetTank] = [];
+          
+          state.tanksData[targetTank].push({
+            x: V_WIDTH / 2, y: 150, vx: 0, vy: 0, tier: j.tier
+          });
+
+          floaterTexts.push(new FloatingText(V_WIDTH / 2, 100, `🚀 MOVED TO TANK #${targetTank + 1}`, "#38bdf8", 18));
+          sfx.playBounce();
+          saveProgress();
+          renderTankSelector();
+        }
+
+        draggedJellyIndex = -1;
+      } else if (state.isHolding) {
         dropActiveJelly(state.aimX);
         state.isHolding = false;
       }
     });
 
-    // Touch mobile events (Fully responsive)
+    // Touch events for mobile
     canvas.addEventListener('touchstart', (e) => {
-      if (e.touches.length > 0) {
-        state.isHolding = true;
-        handleAim(e.touches[0].clientX);
+      const pos = getCanvasPos(e);
+      for (let i = jellies.length - 1; i >= 0; i--) {
+        const j = jellies[i];
+        const dist = Math.hypot(pos.x - j.x, pos.y - j.y);
+        if (dist <= j.radius) {
+          draggedJellyIndex = i;
+          j.isBeingDragged = true;
+          dragOffsetX = pos.x - j.x;
+          dragOffsetY = pos.y - j.y;
+          return;
+        }
       }
+      state.isHolding = true;
+      state.aimX = Math.max(20, Math.min(V_WIDTH - 20, pos.x));
     });
 
     canvas.addEventListener('touchmove', (e) => {
-      if (e.touches.length > 0) {
-        handleAim(e.touches[0].clientX);
+      const pos = getCanvasPos(e);
+      if (draggedJellyIndex >= 0) {
+        const j = jellies[draggedJellyIndex];
+        j.x = pos.x - dragOffsetX;
+        j.y = pos.y - dragOffsetY;
+        j.vx = 0;
+        j.vy = 0;
+      } else {
+        state.aimX = Math.max(20, Math.min(V_WIDTH - 20, pos.x));
       }
     });
 
     canvas.addEventListener('touchend', (e) => {
-      if (state.isHolding) {
+      if (draggedJellyIndex >= 0) {
+        const j = jellies[draggedJellyIndex];
+        j.isBeingDragged = false;
+        draggedJellyIndex = -1;
+      } else if (state.isHolding) {
         dropActiveJelly(state.aimX);
         state.isHolding = false;
       }
     });
 
-    // --- POWERUP DEPLOYMENTS ---
-    // 1. Gravity Hammer: Smashes small bottom jellies and creates big bounce mix-up
+    // POWERUPS
     function deployHammer(x) {
       if (state.inventory.hammer <= 0) return;
       state.inventory.hammer--;
       updatePowerupUI();
       sfx.playHammer();
 
-      // visual hammer stomp line
       screenShakeTimer = 20;
       
-      // Destroy jellies close to X position (EXCEPT crowned ones: tier >= 8)
-      jellies.forEach((j, index) => {
+      jellies.forEach((j) => {
         const dist = Math.abs(j.x - x);
         if (dist < j.radius + 60) {
           if (j.tier < 8) {
-            // Normal smaller jellies get popped/smashed!
             j.markedForDeath = true;
-            // Spawn big splat of points
             for (let p = 0; p < 8; p++) {
               particles.push(new Particle(j.x, j.y, '#ef4444'));
             }
             floaterTexts.push(new FloatingText(j.x, j.y, "SMASHED!", "#f87171", 16));
           } else {
-            // Crowned/Legendary jellies are totally protected!
-            // Give them a funny happy bounce up instead
             j.vx = (j.x - x) * 0.15;
-            j.vy = -5; // Happy leap upward
+            j.vy = -5;
             j.squishX = 1.2;
             j.squishY = 0.8;
             j.squishTimer = 10;
@@ -1285,16 +1349,12 @@
         }
       });
 
-      // Award coin
       state.coins += 10;
       updateHUD();
       saveProgress();
-
-      // Clear powerup active state
       deactivatePowerupMode();
     }
 
-    // 2. Jelly Shuffle: Randomizes all positions in tank slightly upwards with wild explosion forces
     document.getElementById('pwr-shuffle').addEventListener('click', () => {
       if (state.inventory.shuffle <= 0 || state.gameOver) return;
       state.inventory.shuffle--;
@@ -1303,7 +1363,7 @@
 
       jellies.forEach(j => {
         j.vx = (Math.random() - 0.5) * 14;
-        j.vy = -Math.random() * 12 - 4; // Fly up!
+        j.vy = -Math.random() * 12 - 4;
         j.squishX = 1.3;
         j.squishY = 0.7;
         j.squishTimer = 15;
@@ -1314,7 +1374,6 @@
       saveProgress();
     });
 
-    // 3. Jelly Swap: Swap current next dropping jelly instantly
     document.getElementById('pwr-swap').addEventListener('click', () => {
       if (state.inventory.swap <= 0 || state.gameOver) return;
       state.inventory.swap--;
@@ -1326,7 +1385,6 @@
       saveProgress();
     });
 
-    // Powerup Mode toggling (Aiming state helper)
     const pwrHammerBtn = document.getElementById('pwr-hammer');
     pwrHammerBtn.addEventListener('click', () => {
       if (state.inventory.hammer <= 0 || state.gameOver) return;
@@ -1345,14 +1403,12 @@
       document.getElementById('active-powerup-indicator').classList.add('hidden');
     }
 
-    // --- MAIN RENDER & ANIMATION LOOP ---
+    // MAIN ANIMATION LOOP
     function gameLoop(timestamp) {
       ctx.clearRect(0, 0, V_WIDTH, V_HEIGHT);
 
-      // 1. Process Fever
       processFeverMode();
 
-      // 2. Screen shake transformations for juicy merged feeling
       ctx.save();
       if (screenShakeTimer > 0) {
         const dx = (Math.random() - 0.5) * screenShakeTimer;
@@ -1361,7 +1417,6 @@
         screenShakeTimer--;
       }
 
-      // Draw active projection line at AIM X coordinate
       if (!state.gameOver) {
         ctx.strokeStyle = state.activePowerup === 'hammer' ? 'rgba(239, 68, 68, 0.4)' : 'rgba(236, 72, 153, 0.35)';
         ctx.lineWidth = 2;
@@ -1372,7 +1427,6 @@
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // Highlight aim bubble preview
         ctx.fillStyle = state.activePowerup === 'hammer' ? 'rgba(239, 68, 68, 0.2)' : 'rgba(255, 255, 255, 0.15)';
         ctx.beginPath();
         const nextSize = JELLY_TYPES[state.nextJellyIndex].size * scaleX;
@@ -1380,7 +1434,6 @@
         ctx.fill();
 
         if (state.activePowerup === 'hammer') {
-          // Draw a big target icon at the cursor bottom
           ctx.strokeStyle = '#ef4444';
           ctx.lineWidth = 2;
           ctx.beginPath();
@@ -1389,40 +1442,32 @@
         }
       }
 
-      // 3. Update & Draw Jellies
       jellies.forEach(j => {
         j.update();
         j.draw(ctx);
       });
 
-      // Filter out dead/merged jellies
       jellies = jellies.filter(j => !j.markedForDeath);
 
-      // Solve physics intersections
       handleCollisions();
 
-      // 4. Update & Draw Splash Particles
       particles.forEach(p => p.update());
       particles.forEach(p => p.draw(ctx));
       particles = particles.filter(p => p.alpha > 0);
 
-      // 5. Update & Draw floating texts
       floaterTexts.forEach(f => f.update());
       floaterTexts.forEach(f => f.draw(ctx));
       floaterTexts = floaterTexts.filter(f => f.alpha > 0);
 
       ctx.restore();
 
-      // Check top danger overflow limit line warning feedback
       checkGameOver();
 
-      // Warning Flash if overflow timer active
       if (overflowTimer > 0) {
         ctx.fillStyle = `rgba(239, 68, 68, ${0.1 + Math.sin(timestamp / 100) * 0.1})`;
         ctx.fillRect(0, 0, V_WIDTH * scaleX, V_HEIGHT * scaleY);
       }
 
-      // Synchronize DOM Fever Meter Bar
       const feverBar = document.getElementById('fever-bar');
       const feverBadge = document.getElementById('fever-badge');
       feverBar.style.width = `${state.feverMeter}%`;
@@ -1434,11 +1479,10 @@
         feverBar.classList.remove('bg-gradient-rainbow');
       }
 
-      // Loop
       requestAnimationFrame(gameLoop);
     }
 
-    // --- UPGRADES SHOP POPULATING ---
+    // SHOP & UPGRADES
     function renderShop() {
       const container = document.getElementById('shop-container');
       container.innerHTML = '';
@@ -1460,6 +1504,22 @@
         `;
         container.appendChild(div);
       });
+
+      // Buy extra Safe Keeping Tank option!
+      const tankCost = state.unlockedTanks * 200;
+      const isTankAffordable = state.coins >= tankCost;
+      const tankDiv = document.createElement('div');
+      tankDiv.className = "flex items-center justify-between p-2 rounded-xl bg-slate-900 border border-cyan-800 text-xs";
+      tankDiv.innerHTML = `
+        <div class="flex flex-col">
+          <span class="font-bold text-cyan-300">Extra Safe Tank #${state.unlockedTanks + 1}</span>
+          <span class="text-[10px] text-pink-400"><i class="fa-solid fa-candy-cane mr-1"></i>${tankCost}</span>
+        </div>
+        <button onclick="buySafeTank(${tankCost})" class="px-3 py-1.5 ${isTankAffordable ? 'bg-cyan-600 hover:bg-cyan-500 text-white' : 'bg-slate-800 text-slate-500 cursor-not-allowed'} rounded-lg font-bold transition">
+          Unlock
+        </button>
+      `;
+      container.appendChild(tankDiv);
 
       // Themes purchasing items
       THEMES.forEach(theme => {
@@ -1502,6 +1562,18 @@
       }
     };
 
+    window.buySafeTank = function(cost) {
+      if (state.coins >= cost) {
+        state.coins -= cost;
+        state.unlockedTanks++;
+        sfx.playFever();
+        updateHUD();
+        renderTankSelector();
+        renderShop();
+        saveProgress();
+      }
+    };
+
     window.buyTheme = function(themeId, cost) {
       if (state.coins >= cost) {
         state.coins -= cost;
@@ -1521,15 +1593,11 @@
 
     function applyThemeStyles() {
       const theme = THEMES.find(t => t.id === state.currentTheme) || THEMES[0];
-      // Set container border style dynamically
       const cCont = document.getElementById('canvas-container');
-      
-      // Clean previous borders
       cCont.className = `relative w-full aspect-[4/5] max-w-[450px] border-4 rounded-3xl overflow-hidden shadow-[0_0_30px_rgba(0,0,0,0.8)] ${theme.border}`;
       cCont.style.background = theme.bg;
     }
 
-    // --- EVOLUTION CHART RENDER ---
     function renderEvoChart() {
       const container = document.getElementById('evo-chart');
       container.innerHTML = '';
@@ -1549,9 +1617,10 @@
       });
     }
 
-    // --- GAME RESTARTS / STARTERS ---
+    // STARTERS & MODALS
     const startScreen = document.getElementById('start-screen');
     const modalHow = document.getElementById('modal-how');
+    const modalCode = document.getElementById('modal-code');
     const modalConfirmReset = document.getElementById('modal-confirm-reset');
 
     document.getElementById('btn-play').addEventListener('click', () => {
@@ -1571,6 +1640,34 @@
     
     document.getElementById('btn-close-how-ok').addEventListener('click', () => {
       modalHow.classList.add('hidden');
+    });
+
+    // SECRET CODE MODAL
+    document.getElementById('btn-open-code').addEventListener('click', () => {
+      modalCode.classList.remove('hidden');
+    });
+
+    document.getElementById('btn-close-code').addEventListener('click', () => {
+      modalCode.classList.add('hidden');
+    });
+
+    // CHEAT SECRET CODE "1141"
+    document.getElementById('btn-submit-code').addEventListener('click', () => {
+      const code = document.getElementById('input-secret-code').value.trim();
+      if (code === "1141") {
+        state.coins += 1000000;
+        state.unlockedTanks = Math.max(state.unlockedTanks, 8);
+        sfx.playFever();
+        floaterTexts.push(new FloatingText(V_WIDTH / 2, V_HEIGHT / 2, "🔑 CHEAT ACTIVATED! +1M CANES & 8 TANKS!", "#eab308", 20));
+        updateHUD();
+        renderTankSelector();
+        renderShop();
+        saveProgress();
+        modalCode.classList.add('hidden');
+      } else {
+        sfx.playSplat();
+        alert("Invalid Secret Code! Try 1141");
+      }
     });
 
     document.getElementById('btn-restart').addEventListener('click', () => {
@@ -1596,20 +1693,17 @@
       saveProgress();
     }
 
-    // Trigger Custom confirmation modal
     document.getElementById('btn-trigger-reset').addEventListener('click', (e) => {
       e.preventDefault();
       modalConfirmReset.classList.remove('hidden');
     });
 
-    // "Yes, Reset!" completely wipes the game and local storage
     document.getElementById('btn-reset-yes').addEventListener('click', () => {
-      // Clear game local storages
+      localStorage.removeItem('jelly_merge_mania_state_v4');
       localStorage.removeItem('jelly_merge_mania_state_v3');
       localStorage.removeItem('jelly_merge_mania_state_v2');
       localStorage.removeItem('jelly_merge_mania_state');
       
-      // Default Starting values
       state = {
         score: 0,
         bestScore: 0,
@@ -1625,25 +1719,25 @@
         gameOver: false,
         isHolding: false,
         aimX: 0,
+        unlockedTanks: 1,
+        currentTank: 0,
+        tanksData: {}
       };
 
-      // Reset Active UI Session and layout
       resetActiveSession();
       applyThemeStyles();
       renderShop();
+      renderTankSelector();
       saveProgress();
 
-      // Close confirm Modal
       modalConfirmReset.classList.add('hidden');
 
-      // Return player to the start screen
       startScreen.classList.remove('hidden');
       startScreen.classList.remove('opacity-0', 'scale-95');
 
       sfx.playSplat();
     });
 
-    // "No, Keep!" closes the modal without wiping anything
     document.getElementById('btn-reset-no').addEventListener('click', () => {
       modalConfirmReset.classList.add('hidden');
       sfx.playBounce();
